@@ -1,3 +1,8 @@
+# Grabby - Downloader de áudios e vídeos
+Quando editava vídeos e criava conteúdo, sempre **esbarrava no mesmo problema:** para baixar um vídeo, extrair um áudio ou diminuir uma imagem, precisava entrar em sites suspeitos, cheios de anúncios ou pagar algum plano.
+
+Percebi que isso não acontecia só comigo. É um problema comum para quem trabalha com edição/criação de conteúdo, ou só quer baixar um vídeo/áudio legal, Então criei um app que reúne tudo isso, roda no próprio computador e não pede conta. Como ele pode ajudar mais pessoas, resolvi deixá-lo aberto e gratuito aqui no GitHub.
+
 <p align="center">
   <img src="docs/capa.png" alt="Grabby: cole o link, fique com o vídeo. Tela principal do aplicativo.">
 </p>
@@ -68,10 +73,10 @@ O Grabby avisa quando sai uma versão nova, e você decide se quer baixar. Seus 
 ## Sua privacidade
 
 - **Sem conta e sem rastreamento.** O Grabby não coleta dados de uso.
-- **Seu navegador fica em paz.** O app não lê cookies, senhas nem contas abertas.
+- **Sem cookies** O app não usa cookies, senhas nem contas abertas.
 - **Seus dados ficam com você.** Histórico e configurações são salvos só no seu computador.
 
-O app usa a internet para baixar os links que você cola e para consultar, no GitHub, se há versões novas. O aviso ao abrir pode ser desligado em **Configurações → Atualizações**.
+O app usa a internet somente para baixar os links que você cola e para consultar, no GitHub, se há versões novas. O aviso ao abrir pode ser desligado em **Configurações → Atualizações**.
 
 ## Perguntas frequentes
 
