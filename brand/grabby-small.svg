@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="Grabby">
+  <defs>
+    <path id="squircle" d="M512 256 C512 293.8 511.7 344.5 511.1 369.4 C510.5 394.2 509.7 394.9 508.5 405.1 C507.3 415.2 505.8 422.8 504 430.3 C502.2 437.8 500.1 444.1 497.7 450 C495.2 455.9 492.5 461.1 489.4 465.9 C486.2 470.7 482.8 475 478.9 478.9 C475 482.8 470.7 486.2 465.9 489.4 C461.1 492.5 455.9 495.2 450 497.7 C444.1 500.1 437.8 502.2 430.3 504 C422.8 505.8 415.2 507.3 405.1 508.5 C394.9 509.7 394.2 510.5 369.4 511.1 C344.5 511.7 293.8 512 256 512 C218.2 512 167.5 511.7 142.6 511.1 C117.8 510.5 117.1 509.7 106.9 508.5 C96.8 507.3 89.2 505.8 81.7 504 C74.2 502.2 67.9 500.1 62 497.7 C56.1 495.2 50.9 492.5 46.1 489.4 C41.3 486.2 37 482.8 33.1 478.9 C29.2 475 25.8 470.7 22.6 465.9 C19.5 461.1 16.8 455.9 14.3 450 C11.9 444.1 9.8 437.8 8 430.3 C6.2 422.8 4.7 415.2 3.5 405.1 C2.3 394.9 1.5 394.2 0.9 369.4 C0.3 344.5 0 293.8 0 256 C0 218.2 0.3 167.5 0.9 142.6 C1.5 117.8 2.3 117.1 3.5 106.9 C4.7 96.8 6.2 89.2 8 81.7 C9.8 74.2 11.9 67.9 14.3 62 C16.8 56.1 19.5 50.9 22.6 46.1 C25.8 41.3 29.2 37 33.1 33.1 C37 29.2 41.3 25.8 46.1 22.6 C50.9 19.5 56.1 16.8 62 14.3 C67.9 11.9 74.2 9.8 81.7 8 C89.2 6.2 96.8 4.7 106.9 3.5 C117.1 2.3 117.8 1.5 142.6 0.9 C167.5 0.3 218.2 0 256 0 C293.8 -0 344.5 0.3 369.4 0.9 C394.2 1.5 394.9 2.3 405.1 3.5 C415.2 4.7 422.8 6.2 430.3 8 C437.8 9.8 444.1 11.9 450 14.3 C455.9 16.8 461.1 19.5 465.9 22.6 C470.7 25.8 475 29.2 478.9 33.1 C482.8 37 486.2 41.3 489.4 46.1 C492.5 50.9 495.2 56.1 497.7 62 C500.1 67.9 502.2 74.2 504 81.7 C505.8 89.2 507.3 96.8 508.5 106.9 C509.7 117.1 510.5 117.8 511.1 142.6 C511.7 167.5 512 218.2 512 256Z"/>
+    <linearGradient id="tileFill" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#4DE2A9"/>
+      <stop offset="1" stop-color="#16A56E"/>
+    </linearGradient>
+    <clipPath id="tileClip">
+      <use href="#squircle"/>
+    </clipPath>
+    <linearGradient id="tileSheen" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fff" stop-opacity="0.12"/>
+      <stop offset="1" stop-color="#fff" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="tileRim" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fff" stop-opacity="0.3"/>
+      <stop offset="0.5" stop-color="#fff" stop-opacity="0.04"/>
+      <stop offset="1" stop-color="#fff" stop-opacity="0.12"/>
+    </linearGradient>
+    <linearGradient id="trayFill" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fff" stop-opacity="0.9"/>
+      <stop offset="1" stop-color="#E4FAF0" stop-opacity="0.55"/>
+    </linearGradient>
+    <linearGradient id="arrowFill" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFFFFF"/>
+      <stop offset="0.6" stop-color="#E9FBF3"/>
+      <stop offset="1" stop-color="#BEEFD8"/>
+    </linearGradient>
+  </defs>
+  <g id="grabbyLogoSmall">
+    <use href="#squircle" fill="url(#tileFill)"/>
+    <g clip-path="url(#tileClip)">
+      <rect width="512" height="240" fill="url(#tileSheen)"/>
+    </g>
+    <use href="#squircle" fill="none" stroke="url(#tileRim)" stroke-width="2.5"/>
+    <g transform="translate(256 256) scale(1.34) translate(-256 -256) translate(0,-24)">
+      <path d="M146 346 v24 a30 30 0 0 0 30 30 h160 a30 30 0 0 0 30 -30 v-24" fill="none" stroke="url(#trayFill)" stroke-width="30" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M222 203 Q222 186 239 186 L273 186 Q290 186 290 203 L290 249 Q290 266 307 266 L315 266 Q332 266 320.7 278.7 L267.3 339.3 Q256 352 244.7 339.3 L191.3 278.7 Q180 266 197 266 L205 266 Q222 266 222 249Z" fill="url(#arrowFill)" stroke="url(#arrowFill)" stroke-width="2" stroke-linejoin="round"/>
+    </g>
+  </g>
+</svg>

@@ -1,0 +1,54 @@
+async (page) => {
+ await page.setViewportSize({width:1040,height:760});
+ const failures=[];page.on('pageerror',e=>failures.push(String(e)));
+ await page.evaluate(()=>{window.testClipboard='https://clips.twitch.tv/ExampleClip';window.pywebview={api:{paste:async()=>window.testClipboard,copy:async text=>{window.testClipboard=text;return true;}}};});
+ const url=page.getByRole('textbox',{name:'Link do vídeo'});
+ await url.fill('');
+ await url.click({button:'right'});
+ if(await page.getByRole('menuitem').count()!==2)throw Error('Menu deve conter somente copiar/colar');
+ if(!await page.getByRole('menuitem',{name:'Copiar'}).isDisabled())throw Error('Copiar sem seleção');
+ await page.getByRole('menuitem',{name:'Colar'}).click();
+ if(await url.inputValue()!=='https://clips.twitch.tv/ExampleClip')throw Error('Falha ao colar');
+ if(await page.locator('#detected').innerText()!=='Twitch')throw Error('Twitch não reconhecida');
+ await url.press('Control+a');await url.click({button:'right'});
+ await page.getByRole('menuitem',{name:'Copiar'}).click();
+ if(await page.evaluate(()=>window.testClipboard)!=='https://clips.twitch.tv/ExampleClip')throw Error('Falha ao copiar seleção');
+ await url.fill('prefix OLD suffix');
+ await url.evaluate(e=>{e.focus();e.setSelectionRange(7,10);});
+ await page.evaluate(()=>window.testClipboard='NEW');
+ await url.click({button:'right'});
+ await page.getByRole('menuitem',{name:'Colar'}).click();
+ if(await url.inputValue()!=='prefix NEW suffix')throw Error('Seleção não preservada');
+ const brands=await page.evaluate(()=>PLATFORMS.map(p=>({name:p.name,domain:p.domains[0]})));
+ for(const brand of brands){
+  await url.fill('https://'+brand.domain+'/example');
+  if(await page.locator('#detected').innerText()!==brand.name)throw Error('Reconhecimento: '+brand.name);
+  if(!await page.locator('#link-preview .platform-icon').count())throw Error('Ícone ausente');
+ }
+ await url.fill('https://twitch.tv.example.org/video');
+ if(await page.locator('#detected').isVisible())throw Error('Domínio falso aceito');
+ await url.fill('https://www.twitch.tv/videos/123456789');
+ await page.getByRole('button',{name:'Outras redes',exact:true}).click();
+ if(await page.locator('#platform-popover button,#platform-popover a').count())throw Error('Redes não devem ser clicáveis');
+ if(await page.locator('#platform-popover li').count()!==18)throw Error('Catálogo incompleto');
+ await page.screenshot({animations:'disabled',path:'output/playwright/platforms-dark.png'});
+ await page.keyboard.press('Escape');
+ if(await page.locator('#platform-popover').isVisible())throw Error('Escape não fechou');
+ await page.evaluate(()=>{config.appearance.mode='light';config.appearance.background='#f1f2f6';applyTheme();});
+ await page.getByRole('button',{name:'Outras redes',exact:true}).click();
+ await page.screenshot({animations:'disabled',path:'output/playwright/platforms-light.png'});
+ await page.keyboard.press('Escape');
+ await page.setViewportSize({width:420,height:440});
+ await page.getByRole('button',{name:'Outras redes',exact:true}).click();
+ const rect=await page.locator('#platform-popover').boundingBox();
+ if(rect.x<0||rect.y<0||rect.x+rect.width>420||rect.y+rect.height>440)throw Error('Menu fora da janela');
+ if(!await page.locator('.workspace').evaluate(e=>e.scrollWidth<=e.clientWidth))throw Error('Rolagem horizontal');
+ await page.screenshot({animations:'disabled',path:'output/playwright/platforms-narrow.png'});
+ await page.keyboard.press('Escape');
+ await url.click({button:'right'});
+ const ctx=await page.locator('#clipboard-menu').boundingBox();
+ if(ctx.x<0||ctx.y<0||ctx.x+ctx.width>420||ctx.y+ctx.height>440)throw Error('Menu de clipboard fora da janela');
+ await page.screenshot({animations:'disabled',path:'output/playwright/clipboard-narrow.png'});
+ if(failures.length)throw Error(failures.join('\n'));
+ console.log(JSON.stringify({ok:true,platforms:brands.length,otherNetworks:18,clipboard:'copy/paste and selection replacement',themes:['dark','light'],smallWindow:'420x440'}));
+}

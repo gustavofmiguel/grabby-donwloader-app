@@ -1,0 +1,26 @@
+# Ambientes e builds
+.venv/
+__pycache__/
+*.pyc
+build/
+dist/
+
+# Dados pessoais criados pelo app
+downloads/
+config.json
+config.json.tmp
+history.json
+history.json.tmp
+.grabby-*.tmp
+.update/
+
+# Motores baixados por scripts/install_engines.py
+bin/*.exe
+bin/manifest.json
+bin/*LICENSE*
+.engines-*/
+
+# Material local de desenvolvimento
+output/
+reference/
+.playwright-cli/

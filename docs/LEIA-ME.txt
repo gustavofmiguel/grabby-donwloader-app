@@ -1,0 +1,18 @@
+﻿GRABBY
+
+Como usar
+1. Mantenha esta pasta inteira no lugar que preferir.
+2. Abra Grabby.exe.
+3. Cole um link e clique em Baixar.
+
+Atualizar
+Configurações > Atualizações > Verificar versão.
+
+Um site parou de funcionar
+Na mesma tela, verifique a versão do Motor de download.
+
+Não compartilhe esta pasta depois de usar o app: config.json e history.json
+guardam suas configurações e seu histórico. Envie o ZIP original.
+
+Ajuda e novas versões
+https://github.com/gustavofmiguel/grabby-donwloader-app
